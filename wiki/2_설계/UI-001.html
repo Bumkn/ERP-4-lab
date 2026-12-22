@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<!-- 근거: SPEC-001 · SPEC-002 / M-01 안건 1·2, M-02 안건 1·2 · 정적 시안(UI-001), 표본 raw/연계/주문4건.json -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UI-001 주문정산관리 (시안)</title>
+<style>
+  body { font-family: "Malgun Gothic", sans-serif; margin: 32px; color: #1f2328; background: #fff; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  p.note { color: #656d76; margin: 0 0 20px; font-size: 13px; }
+  form { display: flex; flex-wrap: wrap; gap: 16px; align-items: end; margin-bottom: 16px; }
+  label { font-size: 13px; display: grid; gap: 4px; }
+  input, select, button { font: inherit; padding: 6px 8px; }
+  table { border-collapse: collapse; width: 100%; max-width: 760px; }
+  th, td { border: 1px solid #d0d7de; padding: 8px 12px; text-align: right; }
+  th { background: #f6f8fa; text-align: center; }
+  td:first-child { text-align: center; }
+  tr.cancelled td { color: #8c3b3b; }
+  tfoot td { font-weight: bold; background: #f6f8fa; }
+</style>
+</head>
+<body>
+  <h1>주문정산관리</h1>
+  <p class="note">UI-001 정적 시안 · 전체 조회 상태 · 표본 4건 · 단위: 원 · 조회 버튼은 동작하지 않습니다</p>
+  <form>
+    <label>주문일 시작<input type="date"></label>
+    <label>주문일 종료<input type="date"></label>
+    <label>주문상태<select><option>전체</option><option>완료</option><option>취소</option></select></label>
+    <button type="button">조회</button>
+  </form>
+  <table>
+    <thead><tr><th>주문상태</th><th>주문금액</th><th>할인율</th><th>할인금액</th><th>정산금액</th></tr></thead>
+    <tbody>
+      <tr><td>완료</td><td>100,000</td><td>0%</td><td>0</td><td>100,000</td></tr>
+      <tr><td>완료</td><td>150,000</td><td>10%</td><td>15,000</td><td>135,000</td></tr>
+      <tr class="cancelled"><td>취소</td><td>90,000</td><td>5%</td><td>0</td><td>0</td></tr>
+      <tr><td>완료</td><td>1,005</td><td>10%</td><td>101</td><td>904</td></tr>
+    </tbody>
+    <tfoot><tr><td>합계</td><td>341,005</td><td></td><td>15,101</td><td>235,904</td></tr></tfoot>
+  </table>
+</body>
+</html>
