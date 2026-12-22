@@ -79,11 +79,13 @@ def render_page(rows, totals, date_from="", date_to="", status=""):
 
 
 def _table(rows, totals):
-    """UI-001·MAP-001 / SPEC-001·SPEC-002 — 다섯 열과 합계 행. 할인율은 bps를 소수 없는 백분율로."""
+    """UI-001·MAP-001 / SPEC-001·SPEC-002 — 다섯 열과 합계 행. CR-001: 취소 행의 상태 칸은 "취소(정산 제외)"(조회 조건 선택지는 "취소"). 할인율은 bps를 소수 없는 백분율로."""
     lines = []
     for r in rows:
-        css = ' class="cancelled"' if r["status"] == "CANCELLED" else ""
-        lines.append(f'<tr{css}><td>{STATUS_LABEL[r["status"]]}</td><td>{r["amount"]:,}</td>'
+        cancelled = r["status"] == "CANCELLED"
+        css = ' class="cancelled"' if cancelled else ""
+        label = "취소(정산 제외)" if cancelled else STATUS_LABEL[r["status"]]
+        lines.append(f'<tr{css}><td>{label}</td><td>{r["amount"]:,}</td>'
                      f'<td>{(r["discount_bps"] + 50) // 100}%</td><td>{r["discount_amount"]:,}</td>'
                      f'<td>{r["settlement_amount"]:,}</td></tr>')
     return ("<table><thead><tr><th>주문상태</th><th>주문금액</th><th>할인율</th><th>할인금액</th><th>정산금액</th></tr></thead>"
