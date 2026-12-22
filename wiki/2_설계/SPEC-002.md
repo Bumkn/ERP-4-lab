@@ -2,7 +2,7 @@
 id: SPEC-002
 요구: REQ-002
 근거: M-02 안건 1·2 (회계팀장 박서연, 2026-11-11 10:00~10:50)
-상태: 승인
+상태: 구현됨
 ---
 # SPEC-002  취소 주문 처리
 
@@ -78,4 +78,8 @@ id: SPEC-002
 
 ## ⑨ 구현
 
-→ 파일·함수·커밋: (4교시 /wiki-link에서 채움)
+→ 파일·함수·커밋:
+
+- [src/정산.py](../../src/정산.py) settle() — @87f1ae6
+- [src/조회.py](../../src/조회.py) query_orders()·render_page() — @87f1ae6
+- [src/서버.py](../../src/서버.py) handle_get()·main() — @87f1ae6
